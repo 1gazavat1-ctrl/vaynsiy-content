@@ -1,0 +1,39 @@
+{
+ "10:00": [
+  {
+   "method": "sendPhoto",
+   "body": {
+    "chat_id": -1001626084907,
+    "photo": "https://raw.githubusercontent.com/1gazavat1-ctrl/vaynsiy-content/ccr-97cbf523-kcolyt/telegram/batch_0312/p1_utro.jpg",
+    "caption": "<b>SIY</b> — честь, достоинство, уважение.\nОтсюда и наше имя: VAYN SIY — «наша честь».\n\nTaxana vayna Yeariŋ de du.\nĠuraŋ bettaŋ qoalġa de.\n\n<b>Напоминание:</b> 6 декабря, Париж, Paris Event Center (Ла-Виллет) — митинг Рафаэля Глюксмана. Зовут чеченцев, ингушей, украинцев и грузин. Кто рядом — приходите с флагом Ичкерии.\n\nVAYN SIY",
+    "parse_mode": "HTML",
+    "disable_notification": true
+   }
+  }
+ ],
+ "13:00": [
+  {
+   "method": "sendPhoto",
+   "body": {
+    "chat_id": -1001626084907,
+    "photo": "https://raw.githubusercontent.com/1gazavat1-ctrl/vaynsiy-content/ccr-97cbf523-kcolyt/telegram/batch_0312/p2_movlaev.jpg",
+    "caption": "<b>Мансур Мовлаев выбрал казахскую тюрьму, чтобы не попасть в чеченскую</b>\n\nЧеченского активиста полтора года держат в СИЗО Алматы и готовят к выдаче в Россию. По словам защиты, 24 ноября его пытались тайно отправить этапом в Петропавловск. После этого он разбил камеру видеонаблюдения: на него завели дело по статье 428-1, до двух лет. 1 декабря его допросили и посадили в карцер.\n\n«Ему лучше остаться в Казахстане, даже если это будет в тюрьме», — говорит юрист Маргарита Кучушева. Спецдокладчица ООН Мариана Кацарова предупреждает, что дома его ждёт смерть. Отец и брат уже задержаны в Чечне.\n\nМы просим европейские правительства дать Мовлаеву безопасную страну.\n\nПодробно: vaynsiy.com/a/2026-11-30-movlaev-na-grani-vydachi\nVAYN SIY",
+    "parse_mode": "HTML"
+   }
+  }
+ ],
+ "17:00": [
+  {
+   "method": "sendVideo",
+   "body": {
+    "chat_id": -1001626084907,
+    "video": "https://raw.githubusercontent.com/1gazavat1-ctrl/vaynsiy-content/ccr-97cbf523-kcolyt/telegram/batch_0312/p3_musaeva_video.mp4",
+    "caption": "<b>Зарема Мусаева. Пятый год за сыновей</b>\n\n20 января 2022 года её забрали из квартиры в Нижнем Новгороде и увезли в Грозный. Потом — первое дело, второе дело «за погон», отказы в УДО. 1 декабря кассация в Пятигорске оставила приговор в силе. Ей 57 лет, у неё диабет, она ходит с тростью.\n\nСвободу Зареме Мусаевой.\n\nvaynsiy.com/a/2026-12-02-musaeva-kassaciya\nVAYN SIY",
+    "parse_mode": "HTML",
+    "supports_streaming": true,
+    "width": 1080,
+    "height": 1920
+   }
+  }
+ ]
+}

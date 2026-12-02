@@ -44,7 +44,7 @@ def header(c,label,idx,n):
         for i in range(n):
             x=W/2+(i-(n-1)/2)*44;col=GOLD if i<idx else (90,90,90)
             d.ellipse([x-8,262-8,x+8,262+8],fill=col)
-STAMP={'МИФ':RED,'ФАКТ':GRN,'ГИПОТЕЗА':GOLD,'НЕ ДОКАЗАНО':(200,120,40)}
+STAMP={'ОТКАЗ':RED,'ПОХИЩЕНА':RED,'5-Й ГОД':RED,'МИФ':RED,'ФАКТ':GRN,'ГИПОТЕЗА':GOLD,'НЕ ДОКАЗАНО':(200,120,40)}
 def stamp(word,p):
     col=STAMP[word];f=F('oswald700',150)
     tmp=Image.new('RGBA',(1000,300),(0,0,0,0));d=ImageDraw.Draw(tmp)
@@ -67,19 +67,19 @@ def scene_hook(L,t,dur):
     return c
 def scene_claim(cl,t,idx,n):
     c=bg(t+idx*200);header(c,C['label'],idx,n);d=ImageDraw.Draw(c);ts=t/FPS
-    d.text((W/2,640),f'{idx:02d} / {n:02d}',font=F('plexmono500',30),fill=GOLD,anchor='ma')
-    f=F('corm700',84);q=cl['claim'];q=q if '«' in q else '«'+q+'»';lines=wrap(d,q,f,940);a=ease(ts/0.4)
+    kk=cl.get('kicker');d.text((W/2,600 if kk else 640),kk or f'{idx:02d} / {n:02d}',font=F('oswald700',84) if kk else F('plexmono500',30),fill=GOLD,anchor='ma')
+    f=F('corm700',84);q=cl['claim'];q=q if ('«' in q or cl.get('noquote')) else '«'+q+'»';lines=wrap(d,q,f,940);a=ease(ts/0.4)
     lay=Image.new('RGBA',(W,500),(0,0,0,0));dd=ImageDraw.Draw(lay)
     for j,l in enumerate(lines):dd.text((W/2,j*96),l,font=f,fill=BONE,anchor='ma')
     c.alpha_composite(alpha(lay,a),(0,730))
     yb=730+96*len(lines)
-    if ts>1.3:
+    if ts>1.3 and cl.get('verdict'):
         st=stamp(cl['verdict'],ts-1.3);c.alpha_composite(st,(int(W/2-st.width/2),int(yb+180-st.height/2)))
     if ts>2.0:
         a2=ease((ts-2.0)/0.4);lay=Image.new('RGBA',(W,500),(0,0,0,0));dd=ImageDraw.Draw(lay)
         fe=F('plexsans600',46)
         for j,l in enumerate(wrap(dd,cl['why'],fe,900)):dd.text((W/2,j*60),l,font=fe,fill=(225,220,210),anchor='ma')
-        c.alpha_composite(alpha(lay,a2),(0,yb+380+int((1-a2)*20)))
+        c.alpha_composite(alpha(lay,a2),(0,yb+(380 if cl.get('verdict') else 60)+int((1-a2)*20)))
     return c
 def end_card(k):
     c=bg(k+3000);d=ImageDraw.Draw(c)
