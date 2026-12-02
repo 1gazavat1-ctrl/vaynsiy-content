@@ -22,6 +22,17 @@ def sp(d,cx,y,t,f,fill,s):
     for c,w in zip(t,ws):d.text((x,y),c,font=f,fill=fill);x+=w+s
 def flag(d,cx,y,w,b=5):
     for i,c in enumerate([FG,(255,255,255),RED,(255,255,255),FG]):d.rectangle([cx-w//2,y+i*b,cx+w//2,y+(i+1)*b-1],fill=c)
+def ctext(dd,cx,y,text,font,fill):
+    ch=[]
+    for c in text:
+        if c=='\u0307' and ch: ch[-1][1]=True
+        else: ch.append([c,False])
+    x=cx-dd.textlength(''.join(c for c,_ in ch),font=font)/2;asc=font.getbbox('x')[1]
+    for c,dot in ch:
+        w=dd.textlength(c,font=font);dd.text((x,y),c,font=font,fill=fill)
+        if dot:
+            r=max(3,font.size//14);mx=x+w/2;my=y+asc-r*3;dd.ellipse([mx-r,my-r,mx+r,my+r],fill=fill)
+        x+=w
 def alpha(im,a):
     a=max(0,min(1,a))
     if a>=1:return im
@@ -61,8 +72,8 @@ def scene_hook(L,t,dur):
     for i,(txt,fn,sz,col) in enumerate(L):
         a=ease((t/FPS-i*0.9)/0.4)
         lay=Image.new('RGBA',(W,400),(0,0,0,0));dd=ImageDraw.Draw(lay)
-        lines=wrap(dd,txt,F(fn,sz),920);lh=int(sz*1.18)
-        for j,l in enumerate(lines):dd.text((W/2,j*lh),l,font=F(fn,sz),fill=tuple(col),anchor='ma')
+        lines=wrap(dd,txt.replace('\u0307',''),F(fn,sz),920) if '|' not in txt else txt.split('|');lh=int(sz*1.18)
+        for j,l in enumerate(lines):ctext(dd,W/2,j*lh,l,F(fn,sz),tuple(col))
         c.alpha_composite(alpha(lay,a),(0,y+int((1-a)*30)));y+=lh*len(lines)+50
     return c
 def scene_claim(cl,t,idx,n):
@@ -111,7 +122,7 @@ for k in range(int(2.4*FPS)):emit(end_card(k))
 enc.stdin.close();enc.wait()
 dur=fr/FPS
 # audio: low drone + thump on each stamp
-th='+'.join([f"between(t,{x:.2f},{x+0.25:.2f})*sin(2*PI*55*t)*exp(-(t-{x:.2f})*14)*0.9" for x in thumps])
+th='+'.join(['0']+[f"between(t,{x:.2f},{x+0.25:.2f})*sin(2*PI*55*t)*exp(-(t-{x:.2f})*14)*0.9" for x in thumps])
 expr=f"0.06*sin(2*PI*55*t)*(0.7+0.3*sin(2*PI*0.1*t))+0.04*sin(2*PI*82.4*t)+{th}"
 subprocess.run(['ffmpeg','-v','error','-y','-i','silent.mp4','-f','lavfi','-i',f"aevalsrc='{expr}':s=48000:d={dur:.2f}",
  '-af',f'lowpass=f=400,afade=t=in:d=1,afade=t=out:st={dur-1:.2f}:d=1','-c:v','copy','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',C['out']],check=True)
