@@ -9,6 +9,7 @@
 | 20:00 | Кица: Ẋeq̇al dolçu stagana cẋa doş töar du. | p4_kica.jpg + p4.txt |
 | 19:17 | «История пророков», пост 8 (отдельная задача) | — |
 
+Дизайн как в ноябре: квадрат 1080, рамка с орнаментом, эмблема, фон в bg/ (tools/card.py, cards.py, vcards.py).
 Перед каждым постом — стикер VAYN SIY, как раньше. Вызовы Bot API — messages.json
 (сценарий Make «VAYN SIY — настройка канала (Bot API)», бот VAYN SIY).
 
