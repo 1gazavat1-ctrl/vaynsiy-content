@@ -1,0 +1,56 @@
+{
+ "06:00": [
+  {
+   "method": "sendSticker",
+   "body": {
+    "chat_id": -1001626084907,
+    "sticker": "CAACAgQAAxkBAAODat-YSUoOXI_SJ9ZcaIaqp6EcRBUAAjwVAAJud_BTWOoPnDK-Y889BA"
+   }
+  },
+  {
+   "method": "sendPhoto",
+   "body": {
+    "chat_id": -1001626084907,
+    "photo": "https://raw.githubusercontent.com/1gazavat1-ctrl/vaynsiy-content/claude/telegram-batch-2412/telegram/batch_2412/p1_den.jpg",
+    "caption": "<b>Четверг, 24 декабря 2026. Yeariŋ de.</b>\n\nСлово дня: govr, «лошадь».\n\nКица: Govr bolarca yevza, q̇onax sobarca vevza. Лошадь узнают по походке, а человека по выдержке.\n\nVAYN SIY\n\nNoxçiyŋ latta noxçiyŋ du.",
+    "parse_mode": "HTML"
+   }
+  }
+ ],
+ "10:00": [
+  {
+   "method": "sendSticker",
+   "body": {
+    "chat_id": -1001626084907,
+    "sticker": "CAACAgQAAxkBAAODat-YSUoOXI_SJ9ZcaIaqp6EcRBUAAjwVAAJud_BTWOoPnDK-Y889BA"
+   }
+  },
+  {
+   "method": "sendPhoto",
+   "body": {
+    "chat_id": -1001626084907,
+    "photo": "https://raw.githubusercontent.com/1gazavat1-ctrl/vaynsiy-content/claude/telegram-batch-2412/telegram/batch_2412/p2_grozny.jpg",
+    "caption": "<b>Без света и без воды в один день</b>\n\nНа 23 декабря «Чеченэнерго» объявило отключение в Грозном с 09:00 до 18:00, в том числе на улицах Лорсанова и Орзамиева и на части проспекта Путина. Там же «Водоканал» предупредил о слабом напоре с 09:00 до 21:00. На улице Грибоедова воду обещали отключить совсем. Причиной назвали работы на сетях.\n\nЖители пишут, что вместе со светом пропадает отопление, а дома дети и старики. К утру 23 декабря энергетики, «Водоканал» и мэрия на жалобы не ответили.\n\nС 12 ноября по 12 декабря «Чеченэнерго» объявило отключения на 24 даты, самое долгое на 12 часов.\n\n<b>Мнение VAYN SIY.</b> Ремонт сетей нужен. Но свет и воду можно отключать в разные дни, а людей предупреждать не накануне. По словам грозненцев, за коммунальный долг машину могут забрать прямо на дороге. За холодную квартиру с ребёнком пока никто не извинился.\n\nИсточник: «Кавказский узел»\n\nVAYN SIY",
+    "parse_mode": "HTML"
+   }
+  }
+ ],
+ "12:00": [
+  {
+   "method": "sendSticker",
+   "body": {
+    "chat_id": -1001626084907,
+    "sticker": "CAACAgQAAxkBAAODat-YSUoOXI_SJ9ZcaIaqp6EcRBUAAjwVAAJud_BTWOoPnDK-Y889BA"
+   }
+  },
+  {
+   "method": "sendPhoto",
+   "body": {
+    "chat_id": -1001626084907,
+    "photo": "https://raw.githubusercontent.com/1gazavat1-ctrl/vaynsiy-content/claude/telegram-batch-2412/telegram/batch_2412/p3_gudermes.jpg",
+    "caption": "<b>Гудермес, декабрь 1995 года</b>\n\n14 декабря 1995 года в Гудермесе начались бои. Около 600 бойцов ЧРИ блокировали российских военных у вокзала и комендатуры. По городу били артиллерия, «Грады» и вертолёты. К 24 декабря его заняли российские войска.\n\n26 декабря российское командование сообщило о 267 погибших мирных жителях. Human Rights Watch предупредила, что цифра может быть неточной: прессу и гуманитарные организации в город не пускали.\n\nПочти никто из опрошенных беженцев не знал о гуманитарном коридоре. Не меньше четырёх детей замёрзли по дороге в Дагестан. Около 40% зданий были повреждены или разрушены.\n\n<b>Мнение VAYN SIY.</b> Число погибших назвала армия, которая обстреливала город. За числом стоят имена. Если в вашей семье помнят Гудермес тех дней, напишите нам.\n\nИсточник: доклад Human Rights Watch, 1996\n\nVAYN SIY",
+    "parse_mode": "HTML"
+   }
+  }
+ ]
+}
