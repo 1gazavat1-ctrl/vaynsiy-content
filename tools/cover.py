@@ -44,7 +44,7 @@ def make(a, out):
     rt, rc = RUB.get(a.get('rubric'), ('VAYN SIY', '#C9A227'))
     col = hexrgb(rc)
     # эмблема слева
-    em = Image.open(f'{H}/emblem.png').convert('RGBA'); em.thumbnail((150, 260))
+    em = Image.open(f'{H}/emblem.png').convert('RGBA'); em.thumbnail((170, 380))
     im.paste(em, (64, (HH - em.height) // 2 - 10), em)
     X, TW = 270, W - 270 - 70
     # строка раздела
