@@ -28,13 +28,15 @@ def plate(d, x, y, h, size):
 
 if A.mode == 'v':
     im = Image.open(os.path.join(D, 'frame_v_base.png')).convert('RGB'); d = ImageDraw.Draw(im)
-    x1 = plate(d, 90, 1782, 60, 33)
-    d.line([(x1 + 20, 1810), (992, 1810)], fill=RULE, width=2)
+    WX, WY, WW, WH = 54, 96, 972, 1728
+    y = WY + WH + 16; h = 56
+    x1 = plate(d, WX, y, h, 31)
+    d.line([(x1 + 20, y + h // 2), (WX + WW, y + h // 2)], fill=RULE, width=2)
 else:
     im = Image.open(os.path.join(D, 'frame_h_base.png')).convert('RGB'); d = ImageDraw.Draw(im)
-    WX, WY, WW, WH = 236, 132, 1448, 814
-    y = WY + WH + 28; h = 62
-    x1 = plate(d, WX, y, h, 34)
+    WX, WY, WW, WH = 144, 86, 1632, 918
+    y = WY + WH + 14; h = 52
+    x1 = plate(d, WX, y, h, 29)
     fd = ImageFont.truetype(FB, 28); fl = ImageFont.truetype(FR, 26)
     d.text((x1 + 26, y + h / 2), A.date, font=fd, fill=TEXT, anchor='lm')
     xd = x1 + 26 + d.textlength(A.date, font=fd)

@@ -4,8 +4,8 @@
 # Переменные окружения: RUBRIC (слово на плашке, по умолчанию РЕПОРТАЖ),
 #   DATE (дата, по умолчанию сегодня), LINKS (ссылки). Дата и ссылки — только в горизонтальной рамке.
 #   RUBRIC=АНАЛИТИКА DATE=02.01.2027 bash tools/templates/reportazh.sh in.mp4 out.mp4 h
-# v    — 1080×1920 (рамка frame_v_base.png + плашка, окно 92,158 896×1596)
-# h    — 1920×1080 (рамка frame_h_base.png + плашка, дата, ссылки; окно 236,132 1448×814)
+# v    — 1080×1920 (рамка frame_v_base.png + плашка, окно 54,96 972×1728)
+# h    — 1920×1080 (рамка frame_h_base.png + плашка, дата, ссылки; окно 144,86 1632×918)
 # auto — по форме входного видео (по умолчанию).
 # Любое видео (вертикальное или горизонтальное) вписывается в окно целиком, поля — размытая подложка.
 set -euo pipefail
@@ -16,11 +16,11 @@ if [ "$MODE" = auto ]; then
   if [ "$IW" -gt "$IH" ]; then MODE=h; else MODE=v; fi
 fi
 if [ "$MODE" = h ]; then
-  W=1920; H=1080; FR=h; X=236; Y=132; WW=1448; WH=814; BW=362; BH=204
+  W=1920; H=1080; FR=h; X=144; Y=86; WW=1632; WH=918; BW=408; BH=230
   # вертикальное интро по центру, по бокам — его же размытая копия
   INTRO="[0:v]fps=30,split[ia][ib];[ia]scale=480:270:force_original_aspect_ratio=increase,crop=480:270,gblur=sigma=12,eq=brightness=-0.25:saturation=0.7,scale=1920:1080[ibg];[ib]scale=-2:1080:flags=bicubic[ifg];[ibg][ifg]overlay=(W-w)/2:0"
 else
-  W=1080; H=1920; FR=v; X=92; Y=158; WW=896; WH=1596; BW=224; BH=400
+  W=1080; H=1920; FR=v; X=54; Y=96; WW=972; WH=1728; BW=243; BH=432
   INTRO="[0:v]scale=1080:1920:flags=bicubic"
 fi
 FRAME=$(mktemp --suffix=.png); trap 'rm -f "$FRAME"' EXIT
