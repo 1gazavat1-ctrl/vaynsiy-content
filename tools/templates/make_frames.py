@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Builds the РЕПОРТАЖ frames from the original template (reportazh_frame.png):
-  frame_v.png  1080x1920, window x=92 y=158 896x1596 (original, logo replaced by the full sword mark)
-  frame_h.png  1920x1080, window x=WX y=WY WWxWH (printed), assembled from pieces of the original.
+"""Builds the base РЕПОРТАЖ frames (no rubric plate; frame_text.py adds it) from the original template (reportazh_frame.png):
+  frame_v_base.png  1080x1920, window x=92 y=158 896x1596 (original, logo replaced by the full sword mark)
+  frame_h_base.png  1920x1080, window x=WX y=WY WWxWH (printed), assembled from pieces of the original.
 Header logo: tools/logo_vs.png (Musa, 02.01.2027)."""
 import os
 import numpy as np
@@ -36,7 +36,12 @@ def header_logo(img, x, y, h):
 # ---------- vertical
 v = clean_logo(SRC, (95, 8, 201, 138))
 v = header_logo(v, 100, 16, 116)
-v.save(os.path.join(D, 'frame_v.png'))
+# erase the РЕПОРТАЖ plate and its rule: frame_text.py draws them with the rubric
+a = np.array(v).astype(np.float32); y0, y1 = 1775, 1847
+t = np.linspace(0, 1, y1 - y0)[:, None, None]
+a[y0:y1, 86:1000] = a[y0 - 1, 86:1000][None] * (1 - t) + a[y1, 86:1000][None] * t
+v = Image.fromarray(a.astype(np.uint8))
+v.save(os.path.join(D, 'frame_v_base.png'))
 
 # ---------- horizontal 1920x1080
 W, H = 1920, 1080
@@ -72,14 +77,5 @@ h.paste((0, 0, 0), (0, 0), sh.filter(ImageFilter.GaussianBlur(14)))
 d = ImageDraw.Draw(h)
 d.rounded_rectangle([WX - 3, WY - 3, WX + WW + 2, WY + WH + 2], 6, outline=BORDER, width=2)
 d.rectangle([WX, WY, WX + WW - 1, WY + WH - 1], fill=(0, 0, 0))
-# РЕПОРТАЖ plate + rules from the original bottom
-plate = SRC.crop((88, 1779, 462, 1842))
-pm = Image.fromarray(((np.array(plate).astype(int)[..., 0] - np.array(plate).astype(int)[..., 1]) > 18).astype(np.uint8) * 255)
-pm = pm.filter(ImageFilter.MaxFilter(3))
-txt = Image.fromarray((np.array(plate.convert('L')) > 150).astype(np.uint8) * 255)
-pm = Image.fromarray(np.maximum(np.array(pm), np.array(txt)))
-py = WY + WH + 28
-h.paste(plate, (WX, py), pm)
-d.line([(WX + 390, py + 30), (WX + WW, py + 30)], fill=(120, 110, 90), width=2)
-h.save(os.path.join(D, 'frame_h.png'))
+h.save(os.path.join(D, 'frame_h_base.png'))
 print('frame_h window', WX, WY, WW, WH)
