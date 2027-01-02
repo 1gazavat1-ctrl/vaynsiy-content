@@ -2,14 +2,14 @@
 """Builds the РЕПОРТАЖ frames from the original template (reportazh_frame.png):
   frame_v.png  1080x1920, window x=92 y=158 896x1596 (original, logo replaced by the full sword mark)
   frame_h.png  1920x1080, window x=WX y=WY WWxWH (printed), assembled from pieces of the original.
-The original frame's header logo lacks the sword, so it is replaced by tools/emblem.png."""
+Header logo: tools/logo_vs.png (Musa, 02.01.2027)."""
 import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 D = os.path.dirname(os.path.abspath(__file__))
 SRC = Image.open(os.path.join(D, 'reportazh_frame.png')).convert('RGB')
-EMB = Image.open(os.path.join(D, '..', 'emblem.png')).convert('RGBA')
+EMB = Image.open(os.path.join(D, '..', 'logo_vs.png')).convert('RGBA')
 BORDER = (84, 65, 65)
 
 def outlined(emb, h):
@@ -31,11 +31,11 @@ def clean_logo(img, box):
     return Image.fromarray(a.astype(np.uint8))
 
 def header_logo(img, x, y, h):
-    im = img.convert('RGBA'); im.alpha_composite(outlined(EMB, h), (x, y)); return im.convert('RGB')
+    im = img.convert('RGBA'); e = EMB.resize((round(EMB.width * h / EMB.height), h), Image.LANCZOS); im.alpha_composite(e, (x, y)); return im.convert('RGB')
 
 # ---------- vertical
 v = clean_logo(SRC, (95, 8, 201, 138))
-v = header_logo(v, 112, 6, 132)
+v = header_logo(v, 100, 16, 116)
 v.save(os.path.join(D, 'frame_v.png'))
 
 # ---------- horizontal 1920x1080
@@ -60,7 +60,7 @@ WX, WY, WW, WH = 236, 132, 1448, 814  # 16:9 window
 words = SRC.crop((205, 18, 560, 122))
 wm = words.convert('L').point(lambda p: min(255, max(0, (p - 45) * 4))).filter(ImageFilter.GaussianBlur(0.6))
 h.paste(words, (WX + 88, 14), wm)
-h = header_logo(h, WX, 4, 118)
+h = header_logo(h, WX, 12, 102)
 mp = SRC.crop((846, 8, 996, 148)).resize((122, 114), Image.LANCZOS)
 mpm = mp.convert('L').point(lambda p: min(255, max(0, (p - 35) * 5))).filter(ImageFilter.GaussianBlur(0.8))
 h.paste(mp, (WX + WW - 124, 6), mpm)
